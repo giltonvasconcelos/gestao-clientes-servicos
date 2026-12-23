@@ -495,10 +495,10 @@ function linhasIrrf(ir) {
 
 // ---------- as 21 calculadoras ----------
 export const CALCULADORAS = [
-  // ===== Impostos e Formalização (9) =====
+  // ===== Calculadoras (21) — grupos da vitrine: MEI e Simples · Impostos e PF · Folha e RH · Salário e preço =====
   {
     id: 'das-mei',
-    grupo: 'Impostos e Formalização',
+    grupo: 'MEI e Simples',
     titulo: 'DAS do MEI',
     descricao: 'Valor mensal do DAS do MEI por atividade: INSS sobre o salário mínimo, mais ICMS e/ou ISS fixos.',
     fonte: 'LC nº 123/2006, art. 18-A; salário mínimo de 2026: R$ 1.621,00.',
@@ -528,7 +528,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'limite-mei',
-    grupo: 'Impostos e Formalização',
+    grupo: 'MEI e Simples',
     titulo: 'Limite de faturamento do MEI',
     descricao: 'Limite proporcional aos meses de atividade, percentual já usado e projeção do ano, com alertas de desenquadramento.',
     fonte: 'LC nº 123/2006, art. 18-A; limites: R$ 81 mil (2026), R$ 110 mil (2027) e R$ 140 mil (2028).',
@@ -575,7 +575,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'das-simples',
-    grupo: 'Impostos e Formalização',
+    grupo: 'MEI e Simples',
     titulo: 'DAS do Simples Nacional',
     descricao: 'Alíquota efetiva e DAS do mês a partir do anexo, da receita do mês e da receita bruta dos últimos 12 meses (RBT12).',
     fonte: 'LC nº 123/2006, arts. 18 e 18-A e Anexos I a V. Efetiva = (RBT12 × nominal − parcela) ÷ RBT12.',
@@ -614,7 +614,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'fator-r',
-    grupo: 'Impostos e Formalização',
+    grupo: 'MEI e Simples',
     titulo: 'Fator R (Anexo III × V)',
     descricao: 'Compara folha e receita dos últimos 12 meses: Fator R de 28% ou mais leva ao Anexo III; abaixo, ao Anexo V.',
     fonte: 'LC nº 123/2006, art. 18, § 5º-J. Folha = salários + pró-labore + encargos dos últimos 12 meses.',
@@ -657,7 +657,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'pro-labore-lucros',
-    grupo: 'Impostos e Formalização',
+    grupo: 'Impostos e PF',
     titulo: 'Pró-labore × distribuição de lucros',
     descricao: 'INSS e IRRF do pró-labore e retenção sobre lucros acima de R$ 50 mil/mês, com o líquido de cada um.',
     fonte: 'INSS 11% até o teto; IRRF 2026 com redução da Lei nº 15.270/2025; retenção de 10% sobre lucros > R$ 50.000/mês (art. 6º-A da Lei nº 9.250/1995).',
@@ -701,7 +701,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'carne-leao',
-    grupo: 'Impostos e Formalização',
+    grupo: 'Impostos e PF',
     titulo: 'Carnê-leão (autônomo / PF)',
     descricao: 'INSS de 20% sobre a receita e IR mensal do autônomo, com despesas do livro-caixa e dependentes.',
     fonte: 'INSS contribuinte individual 20% (base entre salário mínimo e teto); tabela IRRF 2026 e redução da Lei nº 15.270/2025.',
@@ -736,7 +736,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'ibs-cbs',
-    grupo: 'Impostos e Formalização',
+    grupo: 'Impostos e PF',
     titulo: 'IBS/CBS — projeção da reforma tributária',
     descricao: 'Estimativa do débito de IBS/CBS com redução por setor e créditos, para planejar preços na transição.',
     fonte: 'LC nº 214/2025: redução de 60% p/ saúde/educação (Anexo III) e alíquota zero p/ cesta básica; alíquota cheia de referência em definição.',
@@ -775,7 +775,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'parcelamento',
-    grupo: 'Impostos e Formalização',
+    grupo: 'Impostos e PF',
     titulo: 'Parcelamento de débitos',
     descricao: 'Parcela mensal pela Tabela Price, com multa, juros, entrada e alerta da parcela mínima.',
     fonte: 'Parcelamento ordinário (até 60 parcelas); parcela mínima de R$ 50,00 (MEI) e R$ 300,00 (ME/EPP).',
@@ -830,7 +830,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'comparador-regimes',
-    grupo: 'Impostos e Formalização',
+    grupo: 'MEI e Simples',
     titulo: 'Comparador de regimes (serviços)',
     descricao: 'Custo mensal estimado de MEI, Simples (Anexos III e V), Lucro Presumido e pessoa física, componente a componente.',
     fonte: 'LC nº 123/2006; Presumido serviços: IRPJ 4,8% + adicional, CSLL 2,88%, PIS 0,65%, COFINS 3%; PF: INSS 20% + carnê-leão.',
@@ -922,10 +922,10 @@ export const CALCULADORAS = [
     },
   },
 
-  // ===== RH e Folha (8) =====
+  // ===== Folha e RH / Salário e preço =====
   {
     id: 'salario-liquido',
-    grupo: 'RH e Folha',
+    grupo: 'Salário e preço',
     titulo: 'Salário líquido',
     descricao: 'Do bruto ao líquido: INSS progressivo, IRRF 2026 com a redução da Lei 15.270/2025 e outros descontos.',
     fonte: 'Portaria MPS/MF nº 13/2026 (INSS); tabela IRRF mensal e Lei nº 15.270/2025.',
@@ -956,7 +956,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'custo-funcionario',
-    grupo: 'RH e Folha',
+    grupo: 'Folha e RH',
     titulo: 'Custo do funcionário',
     descricao: 'Custo mensal provisionado: salário, férias + 1/3, 13º, FGTS e CPP conforme o regime da empresa.',
     fonte: 'FGTS 8%; provisões de férias+1/3 (11,11%) e 13º (8,33%); CPP: MEI 3%, Simples no DAS, Anexo IV 20%+RAT, Presumido ≈27,8%.',
@@ -992,7 +992,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'intermitente',
-    grupo: 'RH e Folha',
+    grupo: 'Folha e RH',
     titulo: 'Intermitente × mensalista × horista',
     descricao: 'Custo da hora do intermitente (hora + DSR + férias + 13º + FGTS/CPP), custo no ritmo mensal e mensalista equivalente.',
     fonte: 'CLT, art. 452-A: hora não inferior ao salário mínimo/hora, com DSR, férias+1/3 e 13º proporcionais pagos a cada convocação.',
@@ -1043,7 +1043,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'ferias',
-    grupo: 'RH e Folha',
+    grupo: 'Folha e RH',
     titulo: 'Férias + 1/3',
     descricao: 'Valor bruto e líquido das férias com o terço constitucional, INSS e IRRF sobre o total.',
     fonte: 'CF/1988, art. 7º, XVII; CLT, arts. 129 a 153; INSS/IRRF 2026 sobre férias + 1/3.',
@@ -1075,7 +1075,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'decimo-terceiro',
-    grupo: 'RH e Folha',
+    grupo: 'Folha e RH',
     titulo: '13º salário proporcional',
     descricao: '13º pelos meses trabalhados: 1ª parcela sem descontos e INSS/IRRF só na 2ª parcela.',
     fonte: 'Lei nº 4.090/1962 e Lei nº 4.749/1965; INSS/IRRF 2026 sobre o total do 13º.',
@@ -1107,7 +1107,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'rescisao',
-    grupo: 'RH e Folha',
+    grupo: 'Folha e RH',
     titulo: 'Rescisão sem justa causa',
     descricao: 'Verbas rescisórias com aviso prévio proporcional, férias e 13º proporcionais e multa de 40% do FGTS.',
     fonte: 'CLT, art. 477 e seguintes; aviso prévio proporcional: Lei nº 12.506/2011 (30 + 3 dias/ano, teto de 90).',
@@ -1156,7 +1156,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'horas-extras-noturno',
-    grupo: 'RH e Folha',
+    grupo: 'Folha e RH',
     titulo: 'Horas extras e adicional noturno',
     descricao: 'HE de 50% e 100%, adicional noturno de 20% com hora reduzida e reflexo no DSR.',
     fonte: 'CLT, arts. 59, 73 e 75: hora noturna de 52min30s (× 60/52,5); reflexo no DSR: Lei nº 605/1949.',
@@ -1208,7 +1208,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'vale-transporte',
-    grupo: 'RH e Folha',
+    grupo: 'Folha e RH',
     titulo: 'Vale-transporte',
     descricao: 'Desconto do funcionário limitado a 6% do salário básico e custo restante do empregador.',
     fonte: 'Lei nº 7.418/1985 e Decreto nº 95.247/1987: desconto de até 6% do salário básico.',
@@ -1237,10 +1237,10 @@ export const CALCULADORAS = [
     },
   },
 
-  // ===== Salário e Preço (4) =====
+  // ===== Salário e preço =====
   {
     id: 'bruto-liquido',
-    grupo: 'Salário e Preço',
+    grupo: 'Salário e preço',
     titulo: 'Salário bruto ↔ líquido (CLT e servidor)',
     descricao: 'Do bruto ao líquido e do líquido desejado ao bruto necessário, para CLT ou servidor público, com retenção automática pelas tabelas vigentes ou manual (alíquota ou valor).',
     fonte: 'INSS empregado 2026: Portaria Interministerial MPS/MF nº 13/2026 (progressivo 7,5% a 14%, teto R$ 8.475,55); IRRF mensal 2026: Receita Federal (desconto simplificado de R$ 607,20) com a redução da Lei nº 15.270/2025; servidor: RPPS com alíquota configurável (padrão 14%, ajuste ao seu regime). Tabelas vigentes em 23/12/2026.',
@@ -1330,7 +1330,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'salario-hora',
-    grupo: 'Salário e Preço',
+    grupo: 'Salário e preço',
     titulo: 'Salário-hora (dois sentidos)',
     descricao: 'Converte salário mensal em valor da hora e valor da hora em salário mensal, pelo divisor da jornada.',
     fonte: 'Divisor mensal = horas semanais × 5 (44h/semana = 220h/mês).',
@@ -1365,7 +1365,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'preco-venda',
-    grupo: 'Salário e Preço',
+    grupo: 'Salário e preço',
     titulo: 'Preço de venda (markup divisor)',
     descricao: 'Preço a partir do custo, impostos, taxas e margem desejada sobre o preço — com preço mínimo e markup.',
     fonte: 'Markup divisor: preço = custo ÷ (1 − (impostos + taxas + margem) ÷ 100).',
@@ -1407,7 +1407,7 @@ export const CALCULADORAS = [
   },
   {
     id: 'ponto-equilibrio',
-    grupo: 'Salário e Preço',
+    grupo: 'Salário e preço',
     titulo: 'Ponto de equilíbrio',
     descricao: 'Faturamento mensal e diário necessário para cobrir os custos fixos, e quantas vendas isso significa.',
     fonte: 'Equilíbrio = custos fixos ÷ margem de contribuição; dia = mês ÷ 26 dias úteis.',
@@ -1538,9 +1538,20 @@ export const TESTES = [
 // ---------- interface ----------
 const CSS = `
 .calc-wrap{font:inherit;color:inherit}
-.calc-grupo{margin:1.4rem 0 .6rem;font-size:1.05rem}
-.calc-card{border:1px solid var(--calc-borda,#d8dee6);border-radius:12px;margin:.6rem 0;background:var(--calc-fundo,transparent)}
-.calc-card>summary{cursor:pointer;padding:.85rem 1rem;font-weight:600;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.calc-busca{width:100%;box-sizing:border-box;padding:.8rem 1rem;border:2px solid var(--verde,#14532d);border-radius:12px;font:inherit;font-size:1.05rem;background:#fff;color:inherit}
+.calc-atalhos{margin:1rem 0 .2rem}
+.calc-atalhos h3{margin:.8rem 0 .45rem;font-size:1rem;color:var(--verde,#14532d)}
+.calc-atalho{display:inline-block;margin:0 .45rem .5rem 0;padding:.55rem .85rem;border:1.5px solid var(--verde,#14532d);border-radius:999px;background:var(--verde-claro,#e7f2e9);color:var(--verde,#14532d);font:inherit;font-weight:700;cursor:pointer}
+.calc-atalho:active{transform:scale(.98)}
+.calc-vazio{opacity:.75;font-size:.92rem;margin:.2rem 0 .6rem}
+.calc-grupo{margin:1.8rem 0 .7rem;padding:.65rem 1rem;border-radius:10px;background:var(--verde,#14532d);color:#fff;font-size:1.15rem;font-weight:800;letter-spacing:.02em;box-shadow:0 2px 6px rgba(20,83,45,.25)}
+.calc-grupo .calc-grupo-qtd{float:right;font-size:.85rem;font-weight:600;opacity:.9}
+.calc-titulo{font-size:1.08rem;font-weight:800;color:var(--texto,#1c2420);flex:1}
+.calc-estrela{border:none;background:transparent;font-size:1.45rem;line-height:1;padding:.35rem .5rem;cursor:pointer;color:#b7c0b4;flex:none}
+.calc-estrela[aria-pressed="true"]{color:#e8a100}
+.calc-sem-resultado{padding:1rem;border:1.5px dashed var(--calc-borda,#d8dee6);border-radius:12px;text-align:center;opacity:.85}
+.calc-card{border:1px solid var(--calc-borda,#d8dee6);border-left:6px solid var(--verde,#14532d);border-radius:12px;margin:.6rem 0;background:#fff;box-shadow:0 1px 4px rgba(28,36,32,.08)}
+.calc-card>summary{cursor:pointer;padding:.9rem .6rem .9rem 1rem;display:flex;gap:.5rem;align-items:center;min-height:52px}
 .calc-selo{font-size:.72rem;font-weight:500;border:1px solid var(--calc-borda,#d8dee6);border-radius:999px;padding:.1rem .55rem;opacity:.85}
 .calc-corpo{padding:0 1rem 1rem}
 .calc-desc{margin:.2rem 0 .4rem;opacity:.9}
@@ -1679,11 +1690,28 @@ export function renderCalculadoras(container, { aoVirarOS } = {}) {
     style.textContent = CSS;
     document.head.appendChild(style);
   }
-  const grupos = ['Impostos e Formalização', 'RH e Folha', 'Salário e Preço'];
-  let html = '<div class="calc-wrap">';
+  const grupos = ['MEI e Simples', 'Impostos e PF', 'Folha e RH', 'Salário e preço'];
+  const lerLista = (chave) => { try { const v = JSON.parse(localStorage.getItem(chave) || '[]'); return Array.isArray(v) ? v.filter((id) => CALCULADORAS.some((c) => c.id === id)) : []; } catch { return []; } };
+  const favoritos = lerLista('gcs-calc-favoritos');
+  const recentes = lerLista('gcs-calc-recentes');
+  const atalhos = (ids) => ids.map((id) => {
+    const c = CALCULADORAS.find((x) => x.id === id);
+    return `<button type="button" class="calc-atalho" data-atalho="${esc(id)}">${esc(c.titulo)}</button>`;
+  }).join('');
+  let html = `<div class="calc-wrap">
+    <input type="search" class="calc-busca" data-busca placeholder="Buscar calculadora… (ex.: férias, DAS, rescisão)" aria-label="Buscar calculadora">
+    <div class="calc-atalhos" data-atalhos>
+      <h3>★ Favoritos</h3>
+      <div data-favoritos>${favoritos.length ? atalhos(favoritos) : '<p class="calc-vazio">Toque na estrela de uma calculadora para fixá-la aqui.</p>'}</div>
+      <h3>Usadas recentemente</h3>
+      <div data-recentes>${recentes.length ? atalhos(recentes) : '<p class="calc-vazio">As últimas calculadoras abertas aparecem aqui.</p>'}</div>
+    </div>
+    <p class="calc-sem-resultado" data-sem-resultado hidden>Nenhuma calculadora encontrada para essa busca.</p>`;
   for (const grupo of grupos) {
-    html += `<h3 class="calc-grupo">${esc(grupo)}</h3>`;
-    for (const calc of CALCULADORAS.filter((c) => c.grupo === grupo)) {
+    const doGrupo = CALCULADORAS.filter((c) => c.grupo === grupo)
+      .sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+    html += `<h3 class="calc-grupo" data-grupo-titulo="${esc(grupo)}">${esc(grupo)}<span class="calc-grupo-qtd">${doGrupo.length}</span></h3>`;
+    for (const calc of doGrupo) {
       const campos = calc.campos.map((campo) => {
         const idInput = `calc-${calc.id}-${campo.id}`;
         const controle = campo.tipo === 'select'
@@ -1697,8 +1725,8 @@ export function renderCalculadoras(container, { aoVirarOS } = {}) {
           ${campo.ajuda ? `<div class="calc-ajuda">${esc(campo.ajuda)}</div>` : ''}
         </div>`;
       }).join('');
-      html += `<details class="calc-card" data-calc="${esc(calc.id)}">
-        <summary>${esc(calc.titulo)} <span class="calc-selo">${esc(calc.selo)}</span></summary>
+      html += `<details class="calc-card" data-calc="${esc(calc.id)}" data-grupo="${esc(grupo)}">
+        <summary><span class="calc-titulo">${esc(calc.titulo)}</span> <span class="calc-selo">${esc(calc.selo)}</span><button type="button" class="calc-estrela" data-estrela aria-pressed="${favoritos.includes(calc.id)}" aria-label="Favoritar ${esc(calc.titulo)}" title="Favoritar">${favoritos.includes(calc.id) ? '★' : '☆'}</button></summary>
         <div class="calc-corpo">
           <p class="calc-desc">${esc(calc.descricao)}</p>
           <p class="calc-fonte">Fonte: ${esc(calc.fonte)}</p>
@@ -1721,6 +1749,66 @@ export function renderCalculadoras(container, { aoVirarOS } = {}) {
     <div data-lista-testes></div>
   </section></div>`;
   container.innerHTML = html;
+
+  // Vitrine: busca sem acento/caixa, favoritos e recentes (localStorage)
+  const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const salvarLista = (chave, lista) => { try { localStorage.setItem(chave, JSON.stringify(lista)); } catch { /* aparelho sem armazenamento */ } };
+  const redesenharAtalhos = () => {
+    const fav = lerLista('gcs-calc-favoritos');
+    const rec = lerLista('gcs-calc-recentes');
+    container.querySelector('[data-favoritos]').innerHTML = fav.length ? atalhos(fav)
+      : '<p class="calc-vazio">Toque na estrela de uma calculadora para fixá-la aqui.</p>';
+    container.querySelector('[data-recentes]').innerHTML = rec.length ? atalhos(rec)
+      : '<p class="calc-vazio">As últimas calculadoras abertas aparecem aqui.</p>';
+    ligarAtalhos();
+  };
+  const abrirCalc = (id) => {
+    const card = container.querySelector(`[data-calc="${id}"]`);
+    if (!card) return;
+    card.hidden = false;
+    card.open = true;
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const ligarAtalhos = () => container.querySelectorAll('[data-atalho]').forEach((b) =>
+    b.addEventListener('click', () => abrirCalc(b.dataset.atalho)));
+  ligarAtalhos();
+
+  container.querySelector('[data-busca]').addEventListener('input', (e) => {
+    const termo = semAcento(e.target.value.trim());
+    let visiveis = 0;
+    container.querySelectorAll('[data-calc]').forEach((card) => {
+      const calc = CALCULADORAS.find((c) => c.id === card.dataset.calc);
+      const bate = !termo || semAcento(`${calc.titulo} ${calc.grupo} ${calc.descricao}`).includes(termo);
+      card.hidden = !bate;
+      if (bate) visiveis += 1;
+    });
+    container.querySelectorAll('[data-grupo-titulo]').forEach((h) => {
+      h.hidden = ![...container.querySelectorAll(`[data-grupo="${h.dataset.grupoTitulo}"]`)].some((c) => !c.hidden);
+    });
+    container.querySelector('[data-atalhos]').hidden = Boolean(termo);
+    container.querySelector('[data-sem-resultado]').hidden = visiveis > 0;
+  });
+
+  container.querySelectorAll('[data-calc]').forEach((card) => {
+    const estrela = card.querySelector('[data-estrela]');
+    estrela.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      let fav = lerLista('gcs-calc-favoritos');
+      fav = fav.includes(card.dataset.calc) ? fav.filter((id) => id !== card.dataset.calc) : [...fav, card.dataset.calc];
+      salvarLista('gcs-calc-favoritos', fav);
+      const ativo = fav.includes(card.dataset.calc);
+      estrela.setAttribute('aria-pressed', String(ativo));
+      estrela.textContent = ativo ? '★' : '☆';
+      redesenharAtalhos();
+    });
+    card.addEventListener('toggle', () => {
+      if (!card.open) return;
+      const rec = [card.dataset.calc, ...lerLista('gcs-calc-recentes').filter((id) => id !== card.dataset.calc)].slice(0, 4);
+      salvarLista('gcs-calc-recentes', rec);
+      redesenharAtalhos();
+    });
+  });
 
   // Máscara de moeda/percentual ao sair do campo
   container.querySelectorAll('input[data-campo]').forEach((input) => {

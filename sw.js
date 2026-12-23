@@ -1,12 +1,12 @@
 // Service worker — cache do shell para abertura fria offline.
 // Versione CACHE a cada publicação para forçar atualização.
-const CACHE = "gcs-v1.1.0";
+const CACHE = "gcs-v1.2.0";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./assets/style.css?v=1.1.0",
-  "./assets/app.js?v=1.1.0",
+  "./assets/style.css?v=1.2.0",
+  "./assets/app.js?v=1.2.0",
   "./assets/config.js",
   "./assets/calculadoras.js",
   "./assets/financeiro-cliente.js",

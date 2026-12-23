@@ -16,9 +16,10 @@ function registrar(ok, nome, detalhe = '') {
 registrar(CALCULADORAS.length === 21, 'Total de calculadoras = 21', `${CALCULADORAS.length} encontradas`);
 const porGrupo = {};
 for (const c of CALCULADORAS) porGrupo[c.grupo] = (porGrupo[c.grupo] || 0) + 1;
-registrar(porGrupo['Impostos e Formalização'] === 9, 'Grupo Impostos e Formalização = 9', JSON.stringify(porGrupo));
-registrar(porGrupo['RH e Folha'] === 8, 'Grupo RH e Folha = 8');
-registrar(porGrupo['Salário e Preço'] === 4, 'Grupo Salário e Preço = 4');
+registrar(porGrupo['MEI e Simples'] === 5, 'Grupo MEI e Simples = 5', JSON.stringify(porGrupo));
+registrar(porGrupo['Impostos e PF'] === 4, 'Grupo Impostos e PF = 4');
+registrar(porGrupo['Folha e RH'] === 7, 'Grupo Folha e RH = 7');
+registrar(porGrupo['Salário e preço'] === 5, 'Grupo Salário e preço = 5');
 registrar(
   CALCULADORAS.filter((c) => c.selo.startsWith('projeção')).map((c) => c.id).join(',') === 'ibs-cbs',
   'Selo de projeção só na calculadora IBS/CBS'
