@@ -4,7 +4,7 @@ Site/PWA próprio de Gilton Vasconcelos (Serviços Digitais e Revenda, Triunfo/P
 para gerir clientes MEI, empresas e pessoa física: cadastro, catálogo de
 serviços com preços, ordens de serviço, financeiro, financeiro do cliente com
 avaliação de regime tributário, vencimentos, documentos, portal do cliente por
-código de acesso e 20 calculadoras (impostos, RH/folha, salário/preço).
+código de acesso e 21 calculadoras (impostos, RH/folha, salário/preço).
 
 - **Front-end:** site estático sem build (HTML/CSS/JS), publicado no GitHub Pages.
 - **Banco e login:** Supabase (projeto `plataforma-cursos`, tabelas `gcs_*` com RLS;

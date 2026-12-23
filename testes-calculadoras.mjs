@@ -12,22 +12,22 @@ function registrar(ok, nome, detalhe = '') {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${nome}${detalhe ? `  — ${detalhe}` : ''}`);
 }
 
-// Estrutura: 20 calculadoras, grupos e selos conforme o combinado
-registrar(CALCULADORAS.length === 20, 'Total de calculadoras = 20', `${CALCULADORAS.length} encontradas`);
+// Estrutura: 21 calculadoras, grupos e selos conforme o combinado
+registrar(CALCULADORAS.length === 21, 'Total de calculadoras = 21', `${CALCULADORAS.length} encontradas`);
 const porGrupo = {};
 for (const c of CALCULADORAS) porGrupo[c.grupo] = (porGrupo[c.grupo] || 0) + 1;
 registrar(porGrupo['Impostos e Formalização'] === 9, 'Grupo Impostos e Formalização = 9', JSON.stringify(porGrupo));
 registrar(porGrupo['RH e Folha'] === 8, 'Grupo RH e Folha = 8');
-registrar(porGrupo['Salário e Preço'] === 3, 'Grupo Salário e Preço = 3');
+registrar(porGrupo['Salário e Preço'] === 4, 'Grupo Salário e Preço = 4');
 registrar(
   CALCULADORAS.filter((c) => c.selo.startsWith('projeção')).map((c) => c.id).join(',') === 'ibs-cbs',
   'Selo de projeção só na calculadora IBS/CBS'
 );
 registrar(
-  CALCULADORAS.every((c) => c.selo === 'conferida em 21/12/2026' || c.id === 'ibs-cbs'),
-  'Demais calculadoras com selo "conferida em 21/12/2026"'
+  CALCULADORAS.every((c) => c.selo === 'conferida em 21/12/2026' || c.id === 'ibs-cbs' || c.id === 'bruto-liquido'),
+  'Demais calculadoras com selo "conferida em 21/12/2026" (bruto-liquido: 23/12/2026)'
 );
-registrar(new Set(CALCULADORAS.map((c) => c.id)).size === 20, 'IDs das calculadoras são únicos');
+registrar(new Set(CALCULADORAS.map((c) => c.id)).size === 21, 'IDs das calculadoras são únicos');
 
 // Cada calculadora calcula com os valores padrão sem lançar erro e com total finito
 for (const calc of CALCULADORAS) {

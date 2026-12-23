@@ -206,6 +206,77 @@ export function salarioLiquido(bruto, dependentes = 0, outros = 0) {
   };
 }
 
+// Bruto ↔ líquido (CLT e servidor), retenção automática ou manual.
+// Automática CLT: INSS progressivo 2026 + IRRF 2026 (Lei 15.270/2025).
+// Automática servidor: RPPS = aliquotaRpps% sobre o bruto (configurável,
+// padrão 14%) + IRRF igual. Manual: valor fixo informado prevalece sobre a
+// alíquota manual (percentual do bruto). Acréscimos somam ao líquido sem
+// retenção; outros descontos são linhas livres (VT, pensão, plano etc.).
+export function brutoParaLiquido({
+  bruto = 0, regime = 'clt', modo = 'automatico', aliquotaRpps = 14,
+  dependentes = 0, acrescimos = 0, outrosDescontos = 0,
+  manualPrevAliquota = 0, manualPrevValor = 0,
+  manualIrrfAliquota = 0, manualIrrfValor = 0,
+} = {}) {
+  const brutoN = r2(Math.max(parseNumero(bruto), 0));
+  const dep = Math.max(Math.trunc(parseNumero(dependentes)), 0);
+  const acrescimosN = r2(Math.max(parseNumero(acrescimos), 0));
+  const outrosN = r2(Math.max(parseNumero(outrosDescontos), 0));
+  const servidor = String(regime).toLowerCase() === 'servidor';
+  const manual = String(modo).toLowerCase() === 'manual';
+
+  let previdencia; let basePrevidencia; let irrf; let irDetalhe = null;
+  if (manual) {
+    const prevValor = Math.max(parseNumero(manualPrevValor), 0);
+    const irValor = Math.max(parseNumero(manualIrrfValor), 0);
+    previdencia = r2(prevValor > 0 ? prevValor : brutoN * (Math.min(parseNumero(manualPrevAliquota), 100) / 100));
+    irrf = r2(irValor > 0 ? irValor : brutoN * (Math.min(parseNumero(manualIrrfAliquota), 100) / 100));
+    basePrevidencia = brutoN;
+  } else if (servidor) {
+    const aliq = Math.min(Math.max(parseNumero(aliquotaRpps), 0), 100);
+    basePrevidencia = brutoN;
+    previdencia = r2(brutoN * (aliq / 100));
+    irDetalhe = irrfDetalhe2026(brutoN, previdencia + dep * PARAMETROS2026.deducaoDependente);
+    irrf = irDetalhe.imposto;
+  } else {
+    const det = inssDetalhe2026(brutoN);
+    basePrevidencia = det.base;
+    previdencia = det.total;
+    irDetalhe = irrfDetalhe2026(brutoN, previdencia + dep * PARAMETROS2026.deducaoDependente);
+    irrf = irDetalhe.imposto;
+  }
+  const totalDescontos = r2(previdencia + irrf + outrosN);
+  return {
+    bruto: brutoN, regime: servidor ? 'servidor' : 'clt', modo: manual ? 'manual' : 'automatico',
+    aliquotaRpps: parseNumero(aliquotaRpps), dependentes: dep,
+    basePrevidencia: r2(basePrevidencia), previdencia, irrf, irrfDetalhe: irDetalhe,
+    acrescimos: acrescimosN, outrosDescontos: outrosN, totalDescontos,
+    liquido: r2(brutoN - totalDescontos + acrescimosN),
+    fgtsInformativo: servidor ? 0 : r2(brutoN * 0.08),
+    aliquotaEfetivaPrevidencia: brutoN > 0 ? previdencia / brutoN : 0,
+    aliquotaEfetivaIrrf: brutoN > 0 ? irrf / brutoN : 0,
+    aliquotaEfetivaTotal: brutoN > 0 ? totalDescontos / brutoN : 0,
+  };
+}
+
+// Inverso: menor bruto (em centavos) cujo líquido atinge o desejado.
+// O líquido é crescente no bruto (margem máxima de retenção < 100%),
+// então a busca binária converge; o resultado é conferido de volta.
+export function liquidoParaBruto(liquidoDesejado, opcoes = {}) {
+  const alvo = r2(Math.max(parseNumero(liquidoDesejado), 0));
+  if (alvo <= 0) return { ...brutoParaLiquido({ ...opcoes, bruto: 0 }), liquidoDesejado: alvo };
+  let lo = 0; let hi = Math.max(alvo * 2, 1000);
+  while (brutoParaLiquido({ ...opcoes, bruto: hi }).liquido < alvo && hi < 1e9) hi *= 2;
+  for (let i = 0; i < 80; i += 1) {
+    const meio = (lo + hi) / 2;
+    if (brutoParaLiquido({ ...opcoes, bruto: meio }).liquido >= alvo) hi = meio; else lo = meio;
+  }
+  let bruto = Math.ceil(hi * 100) / 100;
+  while (brutoParaLiquido({ ...opcoes, bruto }).liquido < alvo) bruto = r2(bruto + 0.01);
+  while (bruto > 0 && brutoParaLiquido({ ...opcoes, bruto: r2(bruto - 0.01) }).liquido >= alvo) bruto = r2(bruto - 0.01);
+  return { ...brutoParaLiquido({ ...opcoes, bruto }), liquidoDesejado: alvo };
+}
+
 export function feriasLiquido(salario, dias = 30, dependentes = 0) {
   const salarioN = Math.max(parseNumero(salario), 0);
   const diasN = Math.min(Math.max(parseNumero(dias), 0), 30);
@@ -422,7 +493,7 @@ function linhasIrrf(ir) {
   return linhas;
 }
 
-// ---------- as 20 calculadoras ----------
+// ---------- as 21 calculadoras ----------
 export const CALCULADORAS = [
   // ===== Impostos e Formalização (9) =====
   {
@@ -1166,7 +1237,97 @@ export const CALCULADORAS = [
     },
   },
 
-  // ===== Salário e Preço (3) =====
+  // ===== Salário e Preço (4) =====
+  {
+    id: 'bruto-liquido',
+    grupo: 'Salário e Preço',
+    titulo: 'Salário bruto ↔ líquido (CLT e servidor)',
+    descricao: 'Do bruto ao líquido e do líquido desejado ao bruto necessário, para CLT ou servidor público, com retenção automática pelas tabelas vigentes ou manual (alíquota ou valor).',
+    fonte: 'INSS empregado 2026: Portaria Interministerial MPS/MF nº 13/2026 (progressivo 7,5% a 14%, teto R$ 8.475,55); IRRF mensal 2026: Receita Federal (desconto simplificado de R$ 607,20) com a redução da Lei nº 15.270/2025; servidor: RPPS com alíquota configurável (padrão 14%, ajuste ao seu regime). Tabelas vigentes em 23/12/2026.',
+    selo: 'conferida em 23/12/2026',
+    campos: [
+      selecao('sentido', 'Sentido do cálculo', 'bruto-liquido', 'Bruto → líquido ou líquido desejado → bruto necessário.', [
+        { valor: 'bruto-liquido', label: 'Salário bruto → líquido' },
+        { valor: 'liquido-bruto', label: 'Líquido desejado → bruto necessário' },
+      ]),
+      moeda('valor', 'Valor (bruto ou líquido desejado)', 3000, 'Conforme o sentido escolhido acima.'),
+      selecao('regime', 'Regime', 'clt', 'CLT: INSS progressivo e FGTS informativo. Servidor: RPPS configurável, sem FGTS.', [
+        { valor: 'clt', label: 'CLT (INSS + IRRF)' },
+        { valor: 'servidor', label: 'Servidor público (RPPS + IRRF)' },
+      ]),
+      selecao('modo', 'Retenção', 'automatico', 'Automática pelas tabelas vigentes ou manual, com suas alíquotas/valores.', [
+        { valor: 'automatico', label: 'Automática (tabelas vigentes)' },
+        { valor: 'manual', label: 'Manual (minhas alíquotas/valores)' },
+      ]),
+      percentual('aliquotaRpps', 'Alíquota do RPPS (servidor, automático)', 14, 'Ajuste à alíquota do seu regime próprio. Ignorada no CLT e no modo manual.', false),
+      numero('dependentes', 'Dependentes', 0, 'Cada dependente deduz R$ 189,59 da base do IRRF (modo automático).', false),
+      moeda('acrescimos', 'Acréscimos sem retenção', 0, 'Ex.: auxílio-alimentação, indenizações — somam ao líquido, sem INSS/IRRF.', false),
+      moeda('outrosDescontos', 'Outros descontos', 0, 'Vale-transporte, pensão, plano de saúde, consignado etc. — linha livre.', false),
+      percentual('manualPrevAliquota', 'Manual: INSS/RPPS — alíquota sobre o bruto', 0, 'Só no modo manual. Se informar o valor abaixo, ele prevalece.', false),
+      moeda('manualPrevValor', 'Manual: INSS/RPPS — valor fixo', 0, 'Só no modo manual. Prevalece sobre a alíquota manual.', false),
+      percentual('manualIrrfAliquota', 'Manual: IRRF — alíquota sobre o bruto', 0, 'Só no modo manual. Se informar o valor abaixo, ele prevalece.', false),
+      moeda('manualIrrfValor', 'Manual: IRRF — valor fixo', 0, 'Só no modo manual. Prevalece sobre a alíquota manual.', false),
+    ],
+    calcular(valores) {
+      const avisos = [];
+      const sentido = sel(valores, 'sentido', 'bruto-liquido');
+      const regime = sel(valores, 'regime', 'clt');
+      const modo = sel(valores, 'modo', 'automatico');
+      const valor = num(valores, 'valor', avisos, 'Valor');
+      const opcoes = {
+        regime, modo,
+        aliquotaRpps: pct(valores, 'aliquotaRpps', avisos, 'Alíquota do RPPS'),
+        dependentes: num(valores, 'dependentes', avisos, 'Dependentes'),
+        acrescimos: num(valores, 'acrescimos', avisos, 'Acréscimos'),
+        outrosDescontos: num(valores, 'outrosDescontos', avisos, 'Outros descontos'),
+        manualPrevAliquota: pct(valores, 'manualPrevAliquota', avisos, 'Alíquota manual INSS/RPPS'),
+        manualPrevValor: num(valores, 'manualPrevValor', avisos, 'Valor manual INSS/RPPS'),
+        manualIrrfAliquota: pct(valores, 'manualIrrfAliquota', avisos, 'Alíquota manual IRRF'),
+        manualIrrfValor: num(valores, 'manualIrrfValor', avisos, 'Valor manual IRRF'),
+      };
+      const d = sentido === 'liquido-bruto'
+        ? liquidoParaBruto(valor, opcoes)
+        : brutoParaLiquido({ ...opcoes, bruto: valor });
+      if (regime === 'clt') avisoSalarioMinimo(d.bruto, avisos, 'Salário bruto');
+      const nomePrev = regime === 'servidor' ? 'RPPS (previdência do servidor)' : 'INSS';
+      const linhas = [];
+      if (sentido === 'liquido-bruto') {
+        linhas.push(linha('Líquido desejado', fmtBRL(valor)));
+        linhas.push(linha('Salário bruto necessário', fmtBRL(d.bruto), true));
+      } else {
+        linhas.push(linha('Salário bruto', fmtBRL(d.bruto), true));
+      }
+      linhas.push(linha(
+        `${nomePrev} — base ${fmtBRL(d.basePrevidencia)}, alíquota efetiva ${fmtPctDec(d.aliquotaEfetivaPrevidencia)}${modo === 'manual' ? ' (manual)' : regime === 'servidor' ? ` (RPPS ${fmtPct(opcoes.aliquotaRpps)})` : ' (tabela progressiva 2026)'}`,
+        `− ${fmtBRL(d.previdencia)}`
+      ));
+      if (modo === 'automatico' && d.irrfDetalhe) {
+        linhas.push(...linhasIrrf(d.irrfDetalhe));
+      } else {
+        linhas.push(linha(`IRRF (manual) — alíquota efetiva ${fmtPctDec(d.aliquotaEfetivaIrrf)} sobre o bruto`, `− ${fmtBRL(d.irrf)}`));
+      }
+      if (d.outrosDescontos > 0) linhas.push(linha('Outros descontos', `− ${fmtBRL(d.outrosDescontos)}`));
+      linhas.push(linha(`Total de descontos (alíquota efetiva total ${fmtPctDec(d.aliquotaEfetivaTotal)})`, `− ${fmtBRL(d.totalDescontos)}`, true));
+      if (d.acrescimos > 0) linhas.push(linha('Acréscimos sem retenção', `+ ${fmtBRL(d.acrescimos)}`));
+      linhas.push(linha('Salário líquido', fmtBRL(d.liquido), true));
+      if (regime === 'clt') {
+        linhas.push(linha('FGTS do mês (8% do bruto — depósito do empregador, não desconta)', fmtBRL(d.fgtsInformativo)));
+      }
+      if (modo === 'manual' && opcoes.manualPrevAliquota === 0 && opcoes.manualPrevValor === 0
+        && opcoes.manualIrrfAliquota === 0 && opcoes.manualIrrfValor === 0) {
+        avisos.push('Modo manual com alíquotas e valores zerados: nenhuma retenção foi aplicada. Preencha os campos manuais ou volte para a retenção automática.');
+      }
+      if (regime === 'servidor' && modo === 'automatico') {
+        avisos.push('RPPS calculado com alíquota única configurável sobre o bruto. Regimes com progressividade, teto ou base reduzida (verbas excluídas): ajuste a alíquota ou use o modo manual com o valor do contracheque.');
+      }
+      if (sentido === 'liquido-bruto') {
+        avisos.push(`Conferência: com bruto de ${fmtBRL(d.bruto)}, o líquido calculado é ${fmtBRL(d.liquido)} — atinge o desejado de ${fmtBRL(valor)}${d.liquido > valor ? ` (sobra de ${fmtBRL(d.liquido - valor)} pelo arredondamento em centavos)` : ''}.`);
+      }
+      return sentido === 'liquido-bruto'
+        ? resultado(linhas, 'Bruto necessário p/ o líquido desejado', d.bruto, avisos)
+        : resultado(linhas, 'Salário líquido', d.liquido, avisos);
+    },
+  },
   {
     id: 'salario-hora',
     grupo: 'Salário e Preço',
@@ -1347,6 +1508,31 @@ export const TESTES = [
     6000, proLaboreLucros({ proLabore: 2000, lucros: 60000 }).retencaoLucros),
   caso('Custo funcionário Anexo IV, salário R$ 2.000,00, RAT 2% — CPP 22% sobre salário+provisões = R$ 525,56',
     525.56, custoFuncionario(2000, 'anexoIV', 2).cpp),
+  // Bruto ↔ líquido (conferidos à mão com as tabelas 2026)
+  caso('Bruto→líquido CLT salário mínimo R$ 1.621,00 — INSS 7,5% = R$ 121,57, IRRF R$ 0,00',
+    121.57, brutoParaLiquido({ bruto: 1621 }).previdencia),
+  caso('Bruto→líquido CLT salário mínimo R$ 1.621,00 — líquido = R$ 1.499,43',
+    1499.43, brutoParaLiquido({ bruto: 1621 }).liquido),
+  caso('Bruto→líquido CLT R$ 10.000,00 (acima do teto) — INSS limitado = R$ 988,09',
+    988.09, brutoParaLiquido({ bruto: 10000 }).previdencia),
+  caso('Bruto→líquido CLT R$ 10.000,00 — IRRF = R$ 1.569,55 e líquido = R$ 7.442,36',
+    7442.36, brutoParaLiquido({ bruto: 10000 }).liquido),
+  caso('Bruto→líquido CLT R$ 10.000,00 — FGTS informativo 8% = R$ 800,00 (não desconta)',
+    800, brutoParaLiquido({ bruto: 10000 }).fgtsInformativo),
+  caso('Bruto→líquido servidor R$ 5.000,00, RPPS 14% = R$ 700,00, IRRF zerado pela Lei 15.270/2025',
+    4300, brutoParaLiquido({ bruto: 5000, regime: 'servidor', aliquotaRpps: 14 }).liquido),
+  caso('Bruto→líquido servidor R$ 8.000,00, RPPS 14% — líquido = R$ 5.896,73',
+    5896.73, brutoParaLiquido({ bruto: 8000, regime: 'servidor', aliquotaRpps: 14 }).liquido),
+  caso('Bruto→líquido manual: bruto R$ 4.000,00, prev. 10%, IRRF fixo R$ 150,00, outros R$ 100,00, acréscimos R$ 200,00 — líquido = R$ 3.550,00',
+    3550, brutoParaLiquido({ bruto: 4000, modo: 'manual', manualPrevAliquota: 10, manualIrrfValor: 150, outrosDescontos: 100, acrescimos: 200 }).liquido),
+  caso('Líquido→bruto CLT: líquido desejado R$ 2.751,40 — bruto necessário = R$ 3.000,00',
+    3000, liquidoParaBruto(2751.4).bruto),
+  caso('Líquido→bruto CLT: conferência de volta — bruto R$ 3.000,00 gera líquido R$ 2.751,40',
+    2751.4, liquidoParaBruto(2751.4).liquido),
+  caso('Líquido→bruto servidor RPPS 14%: líquido desejado R$ 4.300,00 — bruto = R$ 5.000,00',
+    5000, liquidoParaBruto(4300, { regime: 'servidor', aliquotaRpps: 14 }).bruto),
+  caso('Líquido→bruto CLT: líquido desejado R$ 5.000,00 — bruto = R$ 6.054,27, líquido de volta = R$ 5.000,00',
+    5000, liquidoParaBruto(5000).liquido),
 ];
 
 // ---------- interface ----------
@@ -1464,6 +1650,11 @@ function tabelaAplicadaHTML(calc) {
       Adicional noturno: +20% sobre a hora, com hora reduzida de 52min30s (horas de relógio × 60/52,5).
       Reflexo no DSR = total de extras ÷ dias úteis × dias de repouso.</p>`],
     'vale-transporte': [() => `<h4>Vale-transporte</h4><p>Desconto do funcionário limitado a 6% do salário básico (Lei nº 7.418/1985); o empregador arca com o restante do custo.</p>`],
+    'bruto-liquido': [tabelaINSS, tabelaIRRF, () => `<h4>Servidor público (RPPS)</h4>
+      <p>Sem tabela única nacional: cada regime próprio tem sua alíquota (padrão de referência 14%),
+      podendo ser progressiva e com base própria. Ajuste a alíquota do RPPS na calculadora ou use a
+      retenção manual com os valores do contracheque. Servidor não tem FGTS. O IRRF é o mesmo do CLT.</p>
+      <p>Retenção manual: o valor fixo informado prevalece sobre a alíquota manual (percentual do bruto).</p>`],
     'salario-hora': [() => `<h4>Divisor mensal</h4><p>Divisor = horas semanais × 5. Ex.: 44h/semana → 220h; 40h → 200h; 36h → 180h.</p>`],
     'preco-venda': [() => `<h4>Markup divisor</h4><p>Preço = custo ÷ (1 − (impostos + taxas + margem) ÷ 100). Impostos, taxas e margem são percentuais do preço, não do custo.</p>`],
     'ponto-equilibrio': [() => `<h4>Ponto de equilíbrio</h4><p>Faturamento de equilíbrio = custos fixos ÷ margem de contribuição. Equilíbrio diário = mensal ÷ 26 dias.</p>`],
