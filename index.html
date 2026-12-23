@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestão de Clientes e Serviços</title>
+<meta name="description" content="Gestão de clientes MEI, empresas e pessoa física: serviços, ordens, financeiro, vencimentos e calculadoras.">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gestão GCS">
+<link rel="stylesheet" href="assets/style.css?v=1.0.0">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-interno">
+    <div class="marca">
+      <img src="icons/icon.svg" alt="" width="38" height="38">
+      <div>
+        <strong>Gestão de Clientes e Serviços</strong>
+        <small>Serviços Digitais e Revenda · Triunfo/PE</small>
+      </div>
+    </div>
+    <div class="topo-acoes">
+      <span id="badge-conexao" class="badge ok" hidden>sem conexão</span>
+      <button id="btn-instalar" class="btn secundario pequeno" hidden>Instalar app</button>
+      <button id="btn-sair" class="btn secundario pequeno" hidden>Sair</button>
+    </div>
+  </div>
+  <nav id="menu" class="menu" hidden>
+    <a href="#/painel">Painel</a>
+    <a href="#/clientes">Clientes</a>
+    <a href="#/ordens">Ordens</a>
+    <a href="#/financeiro">Meu financeiro</a>
+    <a href="#/vencimentos">Vencimentos</a>
+    <a href="#/catalogo">Catálogo</a>
+    <a href="#/calculadoras">Calculadoras</a>
+    <a href="#/portal">Portal do cliente</a>
+  </nav>
+</header>
+
+<div id="aviso-atualizacao" class="faixa" hidden>
+  Nova versão disponível. <button id="btn-atualizar" class="btn pequeno">Atualizar agora</button>
+</div>
+<div id="aviso-offline" class="faixa alerta" hidden>
+  Você está sem conexão. As calculadoras e as telas já carregadas funcionam; salvar dados exige internet.
+</div>
+
+<main id="app" class="container" aria-live="polite">
+  <p class="carregando">Carregando…</p>
+</main>
+
+<footer class="rodape">
+  <p>Gestão de Clientes e Serviços · Gilton Vasconcelos — técnico em contabilidade por experiência e expertise.
+  Transmissões oficiais por procuração eletrônica do cliente; escrituração com assinatura de contador com CRC parceiro.</p>
+  <p><a href="#/portal">Área do cliente</a> · <span id="versao"></span></p>
+</footer>
+
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="assets/app.js?v=1.0.0"></script>
+</body>
+</html>
